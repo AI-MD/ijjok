@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>이쪽 · 심사</title>
+<style>
+body{background:#12100F;color:#F0EBE6;font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;margin:0;padding:16px;max-width:560px;margin:0 auto}
+h1{font-size:17px;color:#E8607A}
+.gate,.card{background:#1C1917;border:1px solid #2E2A27;border-radius:14px;padding:16px;margin:12px 0}
+.card img{width:100%;max-width:240px;border-radius:12px;margin:8px 0}
+button{background:#E8607A;color:#fff;border:none;border-radius:10px;padding:11px 16px;font-weight:800;font-size:14px;cursor:pointer;margin-right:8px}
+button.rej{background:#2E2A27;color:#9C948C}
+input{width:100%;background:#1C1917;border:1px solid #2E2A27;border-radius:10px;color:#F0EBE6;padding:11px;font-size:15px;margin:6px 0}
+.k{color:#9C948C;font-size:12px}.v{font-weight:700}
+.muted{color:#9C948C;font-size:13px;text-align:center;padding:30px}
+</style></head><body>
+<h1>이쪽 · 프로필 심사</h1>
+<div id="app"><div class="muted">불러오는 중…</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SB="https://atfeiupmujpzhgpgprms.supabase.co", ANON="sb_publishable_xDuxWJSDyVrNxm2kANJ36A_GoqgdiHC";
+const supa=window.supabase.createClient(SB,ANON);
+const esc=s=>(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const app=()=>document.getElementById("app");
+async function mod(body){const {data:{session}}=await supa.auth.getSession();if(!session)return{error:"no_session"};
+  const r=await fetch(SB+"/functions/v1/moderate",{method:"POST",headers:{"Content-Type":"application/json","apikey":ANON,"Authorization":"Bearer "+session.access_token},body:JSON.stringify(body)});return r.json();}
+async function load(){
+  const {data}=await supa.auth.getSession();
+  if(!data.session){app().innerHTML=`<div class="gate"><p>운영자 이메일로 로그인</p>
+    <input id="em" type="email" placeholder="이메일"><input id="pw" type="password" placeholder="비밀번호">
+    <button onclick="login()">로그인</button><div id="m" style="color:#E8607A;font-size:13px;margin-top:8px"></div></div>`;return;}
+  const r=await mod({action:"list"});
+  if(r.error==="forbidden"){app().innerHTML=`<div class="muted">이 계정은 운영자가 아니에요.<br>Supabase 시크릿 ADMIN_UIDS에 내 UID를 넣어주세요.<br><br>내 UID: <b>${esc(data.session.user.id)}</b><br><button onclick="supa.auth.signOut().then(()=>location.reload())">로그아웃</button></div>`;return;}
+  if(r.error){app().innerHTML=`<div class="muted">오류: ${esc(r.error)}</div>`;return;}
+  const items=r.pending||[];
+  if(!items.length){app().innerHTML=`<div class="muted">✓ 대기 중인 프로필이 없어요.<br><br><button class="rej" onclick="supa.auth.signOut().then(()=>location.reload())">로그아웃</button></div>`;return;}
+  app().innerHTML=`<div class="k" style="margin-bottom:8px">대기 ${items.length}건</div>`+items.map(p=>`
+    <div class="card" id="c_${p.id}">
+      ${p.photo?`<img src="${esc(p.photo)}">`:'<div class="k">(사진 없음)</div>'}
+      <div class="v">${esc(p.nickname)} · ${p.birth_year?new Date().getFullYear()-p.birth_year:'?'}세 · ${esc(p.region||'')}</div>
+      <div class="k" style="margin:6px 0">${esc(p.bio||'(소개 없음)')}</div>
+      <div style="margin-top:10px"><button onclick="decide('${p.id}','approved')">승인</button><button class="rej" onclick="decide('${p.id}','rejected')">거부</button></div>
+    </div>`).join("");
+}
+async function login(){const m=document.getElementById("m");m.textContent="로그인 중…";
+  const {error}=await supa.auth.signInWithPassword({email:em.value.trim(),password:pw.value});
+  if(error){m.textContent="로그인 실패";return;}location.reload();}
+async function decide(id,status){const c=document.getElementById("c_"+id);c.style.opacity=.4;
+  const r=await mod({action:"decide",id,status});if(r.ok)c.remove();else{c.style.opacity=1;alert("실패: "+(r.error||""));}
+  if(!document.querySelector(".card"))load();}
+load();
+</script></body></html>

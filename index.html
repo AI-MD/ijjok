@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+<meta name="robots" content="noindex, nofollow" />
+<title>이쪽</title>
+<meta name="theme-color" content="#12100F" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="apple-touch-icon" href="/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="이쪽" />
+<link rel="icon" href="/icon-192.png" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root{--bg:#12100F;--card:#1C1917;--line:#2E2A27;--ink:#F0EBE6;--sub:#9C948C;--accent:#E8607A;--accentD:#C24A61;--ok:#4CC08A;--warn:#E4A14C;--sh:0 2px 8px rgba(0,0,0,.4)}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo',-apple-system,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+  button,input,select,textarea{font-family:inherit}
+  button{cursor:pointer}
+  img{max-width:100%;display:block}
+  .wrap{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+  header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:10}
+  .logo{font-weight:900;font-size:19px;letter-spacing:-.02em}.logo b{color:var(--accent)}
+  main{flex:1;padding:16px 18px 92px}
+  .btn{background:var(--accent);color:#fff;border:none;border-radius:12px;padding:13px 16px;font-weight:800;font-size:15px;width:100%;transition:.15s}
+  .btn:active{transform:scale(.98)}.btn.o{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+  .btn.sm{width:auto;padding:8px 14px;font-size:13px;border-radius:10px}
+  input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);font-size:16px;padding:13px 14px;outline:none;margin-bottom:10px}
+  input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+  textarea{resize:vertical;min-height:80px}
+  label{font-size:12.5px;color:var(--sub);font-weight:700;display:block;margin:6px 2px 5px}
+  .msg{font-size:13px;margin:8px 2px;min-height:18px}
+  .center{min-height:70vh;display:flex;flex-direction:column;justify-content:center;gap:6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--sh)}
+  .photo{position:relative;aspect-ratio:4/5;background:#211D1A;display:flex;align-items:center;justify-content:center}
+  .photo img{width:100%;height:100%;object-fit:cover}
+  .photo .noimg{font-size:52px;opacity:.3}
+  .wm{position:absolute;inset:0;pointer-events:none;display:flex;flex-wrap:wrap;gap:44px;align-content:center;justify-content:center;transform:rotate(-24deg);opacity:.14;font-size:13px;font-weight:700;color:#fff;overflow:hidden}
+  .pbody{padding:14px 16px 16px}
+  .pname{font-size:20px;font-weight:900}.pname span{font-size:14px;font-weight:600;color:var(--sub)}
+  .pmeta{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+  .chip{font-size:11.5px;font-weight:700;background:#2A2522;color:var(--sub);border-radius:20px;padding:3px 10px}
+  .chip.a{background:rgba(232,96,122,.16);color:var(--accent)}
+  .pbio{font-size:14px;color:#D8D0C8;margin-top:6px;white-space:pre-wrap;word-break:break-word}
+  .acts{display:flex;gap:10px;margin-top:14px}
+  .acts .pass{flex:1;background:var(--card);border:1px solid var(--line);color:var(--sub);border-radius:14px;padding:14px;font-weight:800;font-size:15px}
+  .acts .like{flex:2;background:var(--accent);border:none;color:#fff;border-radius:14px;padding:14px;font-weight:800;font-size:15px}
+  .tabbar{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:0 auto;display:flex;background:var(--card);border-top:1px solid var(--line)}
+  .tabbar button{flex:1;background:none;border:none;color:var(--sub);padding:10px 0 calc(10px + env(safe-area-inset-bottom));font-size:11px;font-weight:700}
+  .tabbar button .ic{font-size:22px;display:block;margin-bottom:2px}
+  .tabbar button.on{color:var(--accent)}
+  .empty{text-align:center;padding:60px 20px;color:var(--sub)}
+  .empty .ic{font-size:48px;margin-bottom:12px}
+  .row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+  .row img,.row .ph{width:56px;height:56px;border-radius:12px;object-fit:cover;background:#211D1A;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:24px;opacity:1}
+  .row .info{flex:1;min-width:0}.row .info .n{font-weight:800}.row .info .b{font-size:12.5px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;display:flex;align-items:flex-end;justify-content:center}
+  .sheet{background:var(--card);border-radius:20px 20px 0 0;width:100%;max-width:520px;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+  .sheet h3{font-size:17px;margin-bottom:12px}
+  .sheet button{margin-bottom:8px}
+  .notice{background:#211815;border:1px solid #3A2A22;color:var(--warn);font-size:12.5px;border-radius:12px;padding:11px 13px;line-height:1.6;margin:10px 0}
+  .badge-pending{text-align:center;padding:50px 20px}
+  .badge-pending .ic{font-size:52px;margin-bottom:14px}
+  a{color:var(--accent)}
+  .foot{text-align:center;color:var(--sub);font-size:11px;padding:16px;line-height:1.7}
+  .sect{font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:.02em;margin:18px 2px 10px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+  .chipsel{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+  .tsel{background:var(--card);border:1px solid var(--line);color:var(--sub);border-radius:20px;padding:8px 13px;font-size:13px;font-weight:700}
+  .tsel.on{background:rgba(232,96,122,.16);border-color:var(--accent);color:var(--accent)}
+  .dsect{margin-top:14px}
+  .dsect .dt{font-size:11.5px;font-weight:800;color:var(--sub);margin-bottom:6px}
+  .dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+  .dfact{background:#211D1A;border-radius:10px;padding:8px 10px}
+  .dfact .k{font-size:10.5px;color:var(--sub)}.dfact .v{font-size:14px;font-weight:700;margin-top:2px}
+  .qa{background:#211D1A;border-radius:12px;padding:11px 13px;margin-bottom:8px}
+  .qa .q{font-size:11px;color:var(--accent);font-weight:700}.qa .a{font-size:14px;margin-top:3px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">이<b>쪽</b></div>
+    <div id="hdrRight"></div>
+  </header>
+  <main id="app"><div class="empty"><div class="ic">💗</div>불러오는 중…</div></main>
+  <div class="tabbar" id="tabbar" hidden>
+    <button data-t="feed" class="on" onclick="go('feed')"><span class="ic">💗</span>둘러보기</button>
+    <button data-t="matches" onclick="go('matches')"><span class="ic">✨</span>매칭</button>
+    <button data-t="me" onclick="go('me')"><span class="ic">🙂</span>나</button>
+  </div>
+</div>
+<div id="modalRoot"></div>
+<script>
+const SUPA_URL="https://atfeiupmujpzhgpgprms.supabase.co";
+const ANON="sb_publishable_xDuxWJSDyVrNxm2kANJ36A_GoqgdiHC";
+const esc=s=>(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const app=()=>$("app");
+const POS={top:"탑",bottom:"바텀",vers:"올",top_vers:"탑성향올",bottom_vers:"바텀성향올",none_pref:"비선호",none:"비공개"};
+let SUPA=null, USER=null, ME=null, tab="feed", feedQueue=[], viewerTag="";
+
+// ── 프로필 심화 필드 (차별점: 사진 넘어 가치관·취향으로 매칭) ──
+const INTERESTS=["여행","맛집","카페","영화","드라마","음악","공연·전시","운동·헬스","등산","러닝","자전거","게임","요리","베이킹","독서","사진","반려동물","패션","자기계발","드라이브","캠핑","와인·위스키","봉사"];
+const LOOKING=["진지한 연애","오래 볼 친구","가벼운 만남","대화 상대","취미 메이트"];
+const BODY=["마른","슬림","스탠","보통","탄탄","근육","통근","통통","곰"];
+const DRINK=["안 함","가끔","즐김"];
+const SMOKE=["비흡연","가끔","흡연"];
+const OUTLVL=["완전 비공개","일부 지인 오픈","오픈"];
+const RELIGION=["무교","기독교","천주교","불교","기타","비공개"];
+const MBTI=["","INTJ","INTP","ENTJ","ENTP","INFJ","INFP","ENFJ","ENFP","ISTJ","ISFJ","ESTJ","ESFJ","ISTP","ISFP","ESTP","ESFP"];
+const PROMPTS=[["one","나를 한마디로","예: 조용한 곳 좋아하는 집순이"],["weekend","주말엔 주로","예: 카페에서 책 읽거나 등산"],["value","관계에서 중요한 것","예: 솔직함과 꾸준한 연락"],["ideal","이런 사람을 만나고 싶어요","예: 대화가 잘 통하고 취향이 맞는"]];
+// 🔞 성향 (선택·매칭된 사이에서만 공개) — 커뮤니티 표준 분류
+const TRIBE=["곰","머슬베어","늑대","오터","트윙크","머슬","대디","보이","슬림","일반","곰돌이"];
+const SAFE=["세이프 지향","상황에 따라","비공개"];
+const ADULT_PROMPTS=[["style","성향 한줄","예: 다정한 편, 천천히 알아가고 싶어요"],["want","원하는 관계 온도","예: 연애 먼저, 스킨십은 신뢰 쌓인 뒤"]];
+
+// ── 성인 확인 게이트 (자기확인, 무료) — 최초 1회 ──
+function adultGate(next){
+  if(localStorage.getItem("ijjok_adult")==="1"){next();return;}
+  app().innerHTML=`<div class="center">
+    <div style="font-size:52px;text-align:center">🔞</div>
+    <h2 style="text-align:center;margin:8px 0">성인 확인</h2>
+    <p style="color:var(--sub);text-align:center;line-height:1.7;margin-bottom:18px">이쪽은 <b>만 19세 이상</b> 성인만 이용할 수 있는 서비스입니다. 아래를 눌러 성인임을 확인해 주세요.</p>
+    <button class="btn" onclick="localStorage.setItem('ijjok_adult','1');location.reload()">네, 만 19세 이상입니다</button>
+    <button class="btn o" onclick="location.href='https://www.google.com'">아니요, 나가기</button>
+    <div class="foot">지나친 정보 노출에 주의하세요 · 상대 동의 없는 캡처·유포는 처벌 대상입니다</div>
+  </div>`;
+}
+
+// ── 인증 (이메일+비번, 익명성) ──
+function authView(){
+  $("tabbar").hidden=true; $("hdrRight").innerHTML="";
+  app().innerHTML=`<div class="center">
+    <h2 style="text-align:center;margin-bottom:4px">이쪽에 오신 걸 환영해요 💗</h2>
+    <p style="color:var(--sub);text-align:center;margin-bottom:20px">실명·전화번호 없이, 이메일로만 시작해요</p>
+    <input id="em" type="email" placeholder="이메일" autocomplete="email"/>
+    <input id="pw" type="password" placeholder="비밀번호 (6자 이상)" autocomplete="current-password"/>
+    <div class="msg" id="authMsg"></div>
+    <button class="btn" onclick="doAuth('in')">로그인</button>
+    <button class="btn o" onclick="doAuth('up')" style="margin-top:8px">새로 가입하기</button>
+    <div class="foot">가입 시 <b>본인 확인 없는 익명 계정</b>이 만들어져요. 프로필은 운영자 심사 후 노출됩니다.</div>
+  </div>`;
+}
+async function doAuth(mode){
+  const em=$("em").value.trim(), pw=$("pw").value, msg=$("authMsg");
+  msg.style.color="var(--sub)";
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.style.color="var(--accent)";msg.textContent="올바른 이메일을 입력해 주세요.";return;}
+  if(pw.length<6){msg.style.color="var(--accent)";msg.textContent="비밀번호는 6자 이상이어야 해요.";return;}
+  msg.textContent="처리 중…";
+  try{
+    const fn=mode==="up"?"signUp":"signInWithPassword";
+    const {data,error}=await SUPA.auth[fn]({email:em,password:pw});
+    if(error){msg.style.color="var(--accent)";msg.textContent=mapErr(error.message);return;}
+    if(mode==="up"&&!data.session){msg.style.color="var(--ok)";msg.textContent="가입 완료! 이메일 인증이 필요하면 확인 후 로그인해 주세요.";return;}
+    boot();
+  }catch(e){msg.style.color="var(--accent)";msg.textContent="잠시 후 다시 시도해 주세요.";}
+}
+function mapErr(m){
+  if(/already/i.test(m))return "이미 가입된 이메일이에요. 로그인해 주세요.";
+  if(/invalid|credentials/i.test(m))return "이메일 또는 비밀번호가 올바르지 않아요.";
+  return "문제가 생겼어요. 잠시 후 다시 시도해 주세요.";
+}
+
+// 태그 다중선택 칩
+function chipSet(id,opts,sel){
+  const s=new Set(sel||[]);
+  return `<div class="chipsel" id="${id}">${opts.map(o=>`<button type="button" class="tsel${s.has(o)?' on':''}" onclick="this.classList.toggle('on')">${esc(o)}</button>`).join("")}</div>`;
+}
+function chipVals(id){return [...document.querySelectorAll(`#${id} .tsel.on`)].map(b=>b.textContent);}
+// ── 프로필 편집 (사진 + 라이프스타일 + 관심사 + 가치관 서술) ──
+function editProfile(first){
+  $("tabbar").hidden=first?true:false;
+  const p=ME||{}, d=p.details||{}, y=new Date().getFullYear();
+  const sel=(cur,arr)=>arr.map(o=>`<option value="${esc(o)}"${cur===o?' selected':''}>${o||'선택 안 함'}</option>`).join("");
+  app().innerHTML=`<h2 style="margin-bottom:4px">${first?"프로필 만들기":"프로필 수정"}</h2>
+    <p style="color:var(--sub);margin-bottom:16px;font-size:13.5px">사진과 소개는 <b>운영자 심사 후</b> 다른 사람에게 보여요. 자세할수록 잘 맞는 사람을 만나요.</p>
+
+    <div class="sect">📷 사진</div>
+    <div id="photoBox" class="photo" style="border-radius:14px;border:1px solid var(--line);max-width:220px;margin-bottom:8px"
+      onclick="$('file').click()">${p._photoUrl?`<img src="${esc(p._photoUrl)}">`:`<span class="noimg">＋</span>`}</div>
+    <input id="file" type="file" accept="image/*" style="display:none" onchange="pickPhoto(this)"/>
+    <div class="msg" id="upMsg"></div>
+
+    <div class="sect">🙂 기본</div>
+    <label>닉네임</label><input id="nick" maxlength="20" value="${esc(p.nickname&&p.nickname!=='새친구'?p.nickname:'')}" placeholder="별명"/>
+    <label>출생연도</label><input id="by" type="number" min="1950" max="${y-19}" value="${p.birth_year||''}" placeholder="예: 1995"/>
+    <label>지역</label><input id="rg" maxlength="20" value="${esc(p.region||'')}" placeholder="예: 서울 마포"/>
+    <div class="grid2">
+      <div><label>포지션</label><select id="pos">${Object.entries(POS).map(([k,v])=>`<option value="${k}"${p.position===k?' selected':''}>${v}</option>`).join("")}</select></div>
+      <div><label>키 (cm)</label><input id="ht" type="number" min="140" max="210" value="${d.height||''}" placeholder="예: 175"/></div>
+    </div>
+
+    <div class="sect">✨ 라이프스타일</div>
+    <div class="grid2">
+      <div><label>체형</label><select id="body"><option value="">선택 안 함</option>${sel(d.body,BODY)}</select></div>
+      <div><label>MBTI</label><select id="mbti">${sel(d.mbti,MBTI)}</select></div>
+      <div><label>음주</label><select id="drink"><option value="">선택 안 함</option>${sel(d.drink,DRINK)}</select></div>
+      <div><label>흡연</label><select id="smoke"><option value="">선택 안 함</option>${sel(d.smoke,SMOKE)}</select></div>
+      <div><label>종교</label><select id="rel"><option value="">선택 안 함</option>${sel(d.religion,RELIGION)}</select></div>
+      <div><label>공개 정도</label><select id="out"><option value="">선택 안 함</option>${sel(d.out,OUTLVL)}</select></div>
+    </div>
+
+    <div class="sect">🎯 어떤 만남을 원해요?</div>
+    ${chipSet("looking",LOOKING,d.looking)}
+
+    <div class="sect">💛 관심사·취향</div>
+    ${chipSet("interests",INTERESTS,d.interests)}
+
+    <div class="sect">💬 나를 소개해요</div>
+    ${PROMPTS.map(([k,q,ph])=>`<label>${q}</label><input id="pr_${k}" maxlength="100" value="${esc((d.prompts||{})[k]||'')}" placeholder="${ph}"/>`).join("")}
+    <label>자유 소개 (선택)</label><textarea id="bio" maxlength="500" placeholder="더 하고 싶은 이야기가 있다면">${esc(p.bio||'')}</textarea>
+
+    <div class="sect">🔞 이쪽 성향 <span style="color:var(--sub);font-weight:600;font-size:11px">· 선택 · <b>매칭된 사이에서만</b> 보여요</span></div>
+    <label>스타일 (트라이브)</label>${chipSet("tribe",TRIBE,(d.adult||{}).tribe)}
+    <label style="margin-top:8px">세이프</label><select id="safe"><option value="">선택 안 함</option>${sel((d.adult||{}).safe,SAFE)}</select>
+    ${ADULT_PROMPTS.map(([k,q,ph])=>`<label>${q}</label><input id="ad_${k}" maxlength="100" value="${esc(((d.adult||{}).prompts||{})[k]||'')}" placeholder="${ph}"/>`).join("")}
+    <div class="notice">🔞 성인(19+) 전용 서비스이며, 이 성향 정보도 프로필에 함께 공개돼요. 원치 않는 항목은 <b>비워두면</b> 노출되지 않아요.</div>
+
+    <div class="msg" id="pMsg"></div>
+    <button class="btn" onclick="saveProfile()">저장하고 심사 신청</button>
+    ${first?'':'<button class="btn o" onclick="go(\'me\')" style="margin-top:8px">취소</button>'}
+    <div style="height:20px"></div>`;
+}
+let _photoFile=null;
+function pickPhoto(inp){
+  const f=inp.files[0]; if(!f)return;
+  if(f.size>5*1024*1024){$("upMsg").textContent="5MB 이하 사진만 올릴 수 있어요.";return;}
+  _photoFile=f;
+  const url=URL.createObjectURL(f);
+  $("photoBox").innerHTML=`<img src="${url}">`;
+}
+async function saveProfile(){
+  const msg=$("pMsg"); msg.style.color="var(--sub)";msg.textContent="저장 중…";
+  const nick=$("nick").value.trim(), by=parseInt($("by").value,10);
+  if(nick.length<1){msg.style.color="var(--accent)";msg.textContent="닉네임을 입력해 주세요.";return;}
+  if(!by||by<1950||by>new Date().getFullYear()-19){msg.style.color="var(--accent)";msg.textContent="만 19세 이상만 이용할 수 있어요.";return;}
+  let photo_path=ME&&ME.photo_path||null;
+  if(_photoFile){
+    const ext=(_photoFile.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z]/g,"")||"jpg";
+    const path=`${USER.id}/photo.${ext}`;
+    const {error}=await SUPA.storage.from("photos").upload(path,_photoFile,{upsert:true});
+    if(error){msg.style.color="var(--accent)";msg.textContent="사진 업로드 실패 — 다시 시도해 주세요.";return;}
+    photo_path=path;
+  }
+  const num=id=>{const v=parseInt($(id).value,10);return v||null;};
+  const sv=id=>$(id).value||null;
+  const prompts={}; PROMPTS.forEach(([k])=>{const v=$("pr_"+k).value.trim();if(v)prompts[k]=v;});
+  const adultPrompts={}; ADULT_PROMPTS.forEach(([k])=>{const v=$("ad_"+k).value.trim();if(v)adultPrompts[k]=v;});
+  const adult={tribe:chipVals("tribe"),safe:sv("safe"),prompts:adultPrompts};
+  const details={height:num("ht"),body:sv("body"),mbti:sv("mbti"),drink:sv("drink"),smoke:sv("smoke"),
+    religion:sv("rel"),out:sv("out"),looking:chipVals("looking"),interests:chipVals("interests"),prompts,adult};
+  const {error}=await SUPA.from("profiles").update({
+    nickname:nick,birth_year:by,position:$("pos").value,region:$("rg").value.trim()||null,
+    bio:$("bio").value.trim()||null,photo_path,details
+  }).eq("id",USER.id);
+  if(error){msg.style.color="var(--accent)";msg.textContent="저장 실패 — 잠시 후 다시.";return;}
+  _photoFile=null;
+  await loadMe(); route();
+}
+
+// ── 심사 대기 화면 ──
+function pendingView(){
+  $("tabbar").hidden=false;
+  app().innerHTML=`<div class="badge-pending">
+    <div class="ic">🕒</div>
+    <h2>프로필 심사 중이에요</h2>
+    <p style="color:var(--sub);line-height:1.7;margin-top:10px">
+      안전한 커뮤니티를 위해 모든 프로필은 운영자 확인을 거쳐요.<br>승인되면 둘러보기에 참여할 수 있어요.</p>
+    <div class="notice" style="text-align:left;margin-top:20px">
+      🔒 사진·소개는 승인 전까지 아무에게도 보이지 않아요.<br>
+      ⚠️ 상대 동의 없는 캡처·저장·유포는 <b>법적 처벌 대상</b>입니다. 화면에는 열람자 워터마크가 표시됩니다.</div>
+    <button class="btn o" onclick="editProfile(false)" style="margin-top:14px">프로필 다시 수정</button>
+    <button class="btn o" onclick="signOut()" style="margin-top:8px">로그아웃</button>
+  </div>`;
+  $("hdrRight").innerHTML="";
+}
+
+// ── 둘러보기 (피드) ──
+function watermark(){
+  return `<div class="wm">${Array(12).fill(`이쪽·${esc(viewerTag)}`).join("")}</div>`;
+}
+function distText(d){
+  if(d==null)return "";
+  if(d<=0.1)return "📍 100m 이내";
+  if(d<1)return "📍 "+Math.round(d*1000)+"m";
+  return "📍 "+(d<10?d.toFixed(1):Math.round(d))+"km";
+}
+// 프로필 상세 렌더 — 라이프스타일 팩트 + 관심사 + 가치관 Q&A (+ 매칭이면 성향)
+function detailBlocks(p,withAdult){
+  const d=p.details||{}; let h="";
+  const facts=[];
+  if(d.height)facts.push(["키",d.height+"cm"]);
+  if(d.body)facts.push(["체형",d.body]);
+  if(d.mbti)facts.push(["MBTI",d.mbti]);
+  if(d.drink)facts.push(["음주",d.drink]);
+  if(d.smoke)facts.push(["흡연",d.smoke]);
+  if(d.religion)facts.push(["종교",d.religion]);
+  if(d.out)facts.push(["공개",d.out]);
+  if(facts.length)h+=`<div class="dsect"><div class="dt">✨ 라이프스타일</div><div class="dgrid">${facts.map(f=>`<div class="dfact"><div class="k">${f[0]}</div><div class="v">${esc(f[1])}</div></div>`).join("")}</div></div>`;
+  if((d.looking||[]).length)h+=`<div class="dsect"><div class="dt">🎯 찾는 관계</div><div class="pmeta">${d.looking.map(x=>`<span class="chip a">${esc(x)}</span>`).join("")}</div></div>`;
+  if((d.interests||[]).length)h+=`<div class="dsect"><div class="dt">💛 관심사</div><div class="pmeta">${d.interests.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></div>`;
+  const pr=d.prompts||{};
+  const qa=PROMPTS.filter(([k])=>pr[k]).map(([k,q])=>`<div class="qa"><div class="q">${q}</div><div class="a">${esc(pr[k])}</div></div>`).join("");
+  if(qa)h+=`<div class="dsect"><div class="dt">💬 이야기</div>${qa}</div>`;
+  if(withAdult&&d.adult){
+    const a=d.adult,ab=[];
+    if((a.tribe||[]).length)ab.push(`<div class="pmeta">${a.tribe.map(x=>`<span class="chip a">${esc(x)}</span>`).join("")}</div>`);
+    if(a.safe)ab.push(`<div class="dfact" style="display:inline-block;margin-top:6px"><div class="k">세이프</div><div class="v">${esc(a.safe)}</div></div>`);
+    const ap=a.prompts||{};
+    ADULT_PROMPTS.forEach(([k,q])=>{if(ap[k])ab.push(`<div class="qa"><div class="q">${q}</div><div class="a">${esc(ap[k])}</div></div>`);});
+    if(ab.length)h+=`<div class="dsect"><div class="dt">🔞 성향</div>${ab.join("")}</div>`;
+  }
+  return h;
+}
+let hasLoc=false;
+async function feedView(){
+  $("hdrRight").innerHTML=`<button class="btn o sm" onclick="updateLoc()">📍 내 위치</button>`;
+  app().innerHTML=`<div class="empty"><div class="ic">💗</div>둘러볼 사람을 찾는 중…</div>`;
+  if(!feedQueue.length){
+    const r=await callFn("feed",{limit:15});
+    feedQueue=(r&&r.profiles)||[]; viewerTag=(r&&r.viewer)||viewerTag; hasLoc=!!(r&&r.hasLoc);
+  }
+  renderCard();
+}
+// 📍 내 위치 갱신 — 좌표는 owner 전용 테이블에만 저장(타인·나 자신도 조회는 되지만 남에겐 절대 노출 안 됨)
+function updateLoc(){
+  if(!navigator.geolocation){alert("이 기기는 위치를 지원하지 않아요.");return;}
+  const btn=document.querySelector("#hdrRight button"); if(btn)btn.textContent="📍 확인 중…";
+  navigator.geolocation.getCurrentPosition(async pos=>{
+    await SUPA.from("profile_loc").upsert({id:USER.id,lat:pos.coords.latitude,lng:pos.coords.longitude,updated_at:new Date().toISOString()},{onConflict:"id"});
+    feedQueue=[]; alert("위치가 갱신됐어요. 가까운 순으로 다시 둘러봐요 📍"); go("feed");
+  },()=>{alert("위치 권한을 허용하면 가까운 사람부터 볼 수 있어요.");if(btn)btn.textContent="📍 내 위치";});
+}
+function renderCard(){
+  if(tab!=="feed")return;
+  if(!feedQueue.length){
+    app().innerHTML=`<div class="empty"><div class="ic">🌙</div><div style="font-size:16px;font-weight:700;color:var(--ink)">지금은 새로운 사람이 없어요</div><div style="margin-top:8px">잠시 후 다시 둘러봐 주세요.</div><button class="btn o sm" style="margin:16px auto 0" onclick="feedQueue=[];feedView()">새로고침</button></div>`;
+    return;
+  }
+  const p=feedQueue[0];
+  app().innerHTML=`<div class="card">
+    <div class="photo">${p.photo?`<img src="${esc(p.photo)}" referrerpolicy="no-referrer">`:`<span class="noimg">🙂</span>`}${watermark()}</div>
+    <div class="pbody">
+      <div class="pname">${esc(p.nickname)} ${p.age?`<span>${p.age}</span>`:""}</div>
+      <div class="pmeta">${p.distance!=null?`<span class="chip a">${distText(p.distance)}</span>`:""}${p.position&&p.position!=='none'?`<span class="chip a">${POS[p.position]||''}</span>`:""}${p.region?`<span class="chip">${esc(p.region)}</span>`:""}</div>
+      ${p.bio?`<div class="pbio">${esc(p.bio)}</div>`:""}
+      ${detailBlocks(p,true)}
+      <div style="text-align:right;margin-top:8px"><button class="btn o sm" onclick="reportSheet('${p.id}','${esc(p.nickname)}')">🚩 신고·차단</button></div>
+      <div class="acts">
+        <button class="pass" onclick="passCard()">건너뛰기</button>
+        <button class="like" onclick="likeCard('${p.id}')">💗 좋아요</button>
+      </div>
+    </div></div>`;
+}
+function passCard(){feedQueue.shift();if(feedQueue.length<3)prefetch();renderCard();}
+async function likeCard(id){
+  await SUPA.from("likes").insert({from_uid:USER.id,to_uid:id});
+  // 상대가 이미 나를 좋아요했는지 확인 → 매칭 팝업
+  const {data}=await SUPA.from("likes").select("from_uid").eq("from_uid",id).eq("to_uid",USER.id).maybeSingle();
+  feedQueue.shift();
+  if(data){matchPop();}
+  else{if(feedQueue.length<3)prefetch();renderCard();}
+}
+async function prefetch(){
+  const r=await callFn("feed",{limit:15});
+  const have=new Set(feedQueue.map(x=>x.id));
+  ((r&&r.profiles)||[]).forEach(p=>{if(!have.has(p.id))feedQueue.push(p);});
+}
+function matchPop(){
+  $("modalRoot").innerHTML=`<div class="overlay" onclick="closeM()"><div class="sheet" onclick="event.stopPropagation()" style="text-align:center">
+    <div style="font-size:56px">✨</div><h3 style="font-size:22px">매칭됐어요!</h3>
+    <p style="color:var(--sub);margin-bottom:16px">서로 좋아요를 보냈어요. 매칭 탭에서 확인해요.</p>
+    <button class="btn" onclick="closeM();go('matches')">매칭 보기</button>
+    <button class="btn o" onclick="closeM();renderCard()">계속 둘러보기</button></div></div>`;
+}
+
+// ── 매칭 ──
+async function matchesView(){
+  $("hdrRight").innerHTML="";
+  app().innerHTML=`<div class="empty"><div class="ic">✨</div>매칭을 불러오는 중…</div>`;
+  const r=await callFn("feed",{mode:"matches"});
+  const ms=(r&&r.matches)||[];
+  if(!ms.length){app().innerHTML=`<div class="empty"><div class="ic">✨</div><div style="font-size:16px;font-weight:700;color:var(--ink)">아직 매칭이 없어요</div><div style="margin-top:8px">둘러보기에서 마음에 드는 사람에게 좋아요를 보내보세요.</div></div>`;return;}
+  app().innerHTML=`<h2 style="margin-bottom:14px">✨ 매칭 ${ms.length}</h2>`+ms.map(p=>`
+    <div class="row">
+      <div class="ph" style="position:relative;overflow:hidden">${p.photo?`<img src="${esc(p.photo)}" style="width:100%;height:100%;object-fit:cover" referrerpolicy="no-referrer">`:"🙂"}</div>
+      <div class="info"><div class="n">${esc(p.nickname)} ${p.age?`<span style="color:var(--sub);font-weight:600">${p.age}</span>`:""}</div>
+      <div class="b">${esc(p.bio||(p.region||''))}</div></div>
+      <button class="btn o sm" onclick="reportSheet('${p.id}','${esc(p.nickname)}')">🚩</button>
+    </div>`).join("")+`<div class="notice">💬 채팅 기능은 준비 중이에요. 매칭된 분과의 대화는 곧 열립니다. 그때까지 안전에 유의하며 천천히 알아가세요.</div>`;
+}
+
+// ── 나 ──
+function meView(){
+  $("hdrRight").innerHTML="";
+  const p=ME||{};
+  app().innerHTML=`<div class="card" style="margin-bottom:16px">
+    <div class="photo" style="max-height:340px">${p._photoUrl?`<img src="${esc(p._photoUrl)}">`:`<span class="noimg">🙂</span>`}${p._photoUrl?watermark():""}</div>
+    <div class="pbody">
+      <div class="pname">${esc(p.nickname||'나')} ${p.birth_year?`<span>${new Date().getFullYear()-p.birth_year}</span>`:""}</div>
+      <div class="pmeta"><span class="chip ${p.status==='approved'?'a':''}">${p.status==='approved'?'✓ 승인됨':(p.status==='rejected'?'거부됨':'심사 중')}</span>${p.position&&p.position!=='none'?`<span class="chip">${POS[p.position]||''}</span>`:""}${p.region?`<span class="chip">📍 ${esc(p.region)}</span>`:""}</div>
+      ${p.bio?`<div class="pbio">${esc(p.bio)}</div>`:""}
+      ${detailBlocks(p,true)}
+    </div></div>
+    <button class="btn" onclick="editProfile(false)">프로필 수정</button>
+    <button class="btn o" style="margin-top:8px" onclick="signOut()">로그아웃</button>
+    <button class="btn o" style="margin-top:8px;color:var(--accent)" onclick="deleteSheet()">계정·데이터 삭제</button>
+    <div class="foot">문의: 운영자 · 상대 동의 없는 캡처·유포는 처벌 대상입니다<br>모든 사진은 열람자 워터마크가 표시됩니다</div>`;
+}
+
+// ── 신고·차단 / 삭제 ──
+function reportSheet(id,name){
+  $("modalRoot").innerHTML=`<div class="overlay" onclick="closeM()"><div class="sheet" onclick="event.stopPropagation()">
+    <h3>🚩 ${esc(name)} 신고·차단</h3>
+    <p style="color:var(--sub);font-size:13px;margin-bottom:14px">차단하면 서로에게 다시 보이지 않아요.</p>
+    <button class="btn" onclick="doBlock('${id}',this)">차단하기</button>
+    <button class="btn o" onclick="doReport('${id}')">부적절 신고 후 차단</button>
+    <button class="btn o" onclick="closeM()">취소</button></div></div>`;
+}
+async function doBlock(id){
+  await SUPA.from("blocks").insert({blocker:USER.id,blocked:id});
+  feedQueue=feedQueue.filter(x=>x.id!==id);
+  closeM(); if(tab==="feed")renderCard(); else if(tab==="matches")matchesView();
+}
+async function doReport(id){
+  const reason=prompt("신고 사유를 간단히 적어주세요 (선택)")||null;
+  await SUPA.from("reports").insert({reporter:USER.id,reported:id,reason:reason?reason.slice(0,300):null});
+  await SUPA.from("blocks").insert({blocker:USER.id,blocked:id});
+  feedQueue=feedQueue.filter(x=>x.id!==id);
+  closeM(); alert("신고가 접수됐어요. 운영자가 확인합니다.");
+  if(tab==="feed")renderCard(); else if(tab==="matches")matchesView();
+}
+function deleteSheet(){
+  $("modalRoot").innerHTML=`<div class="overlay" onclick="closeM()"><div class="sheet" onclick="event.stopPropagation()">
+    <h3>계정·데이터 삭제</h3>
+    <p style="color:var(--sub);font-size:13px;margin-bottom:14px">프로필·사진·좋아요·매칭이 <b>모두 즉시 삭제</b>돼요. 되돌릴 수 없어요.</p>
+    <button class="btn" style="background:var(--accent)" onclick="doDelete()">영구 삭제</button>
+    <button class="btn o" onclick="closeM()">취소</button></div></div>`;
+}
+async function doDelete(){
+  try{await SUPA.storage.from("photos").remove([`${USER.id}/photo.jpg`,`${USER.id}/photo.png`,`${USER.id}/photo.webp`]);}catch(e){}
+  await SUPA.from("profiles").delete().eq("id",USER.id);  // cascade로 likes/blocks/reports 정리
+  await SUPA.auth.signOut();
+  closeM(); location.reload();
+}
+function closeM(){$("modalRoot").innerHTML="";}
+function signOut(){SUPA.auth.signOut().then(()=>location.reload());}
+
+// ── 라우팅 ──
+function go(t){tab=t;document.querySelectorAll(".tabbar button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));route();window.scrollTo(0,0);}
+function route(){
+  if(!ME||!ME.nickname||ME.nickname==='새친구'||!ME.birth_year){editProfile(true);return;}
+  if(ME.status!=='approved'){pendingView();return;}
+  $("tabbar").hidden=false;
+  if(tab==="feed")feedView();
+  else if(tab==="matches")matchesView();
+  else meView();
+}
+async function loadMe(){
+  const {data}=await SUPA.from("profiles").select("*").eq("id",USER.id).maybeSingle();
+  ME=data||{id:USER.id,status:"pending"};
+  if(ME.photo_path){
+    const {data:sig}=await SUPA.storage.from("photos").createSignedUrl(ME.photo_path,600);
+    ME._photoUrl=sig&&sig.signedUrl;
+  }
+  viewerTag=viewerTag||USER.id.slice(0,8);
+}
+async function callFn(name,body){
+  const {data:{session}}=await SUPA.auth.getSession();
+  if(!session)return null;
+  try{
+    const r=await fetch(SUPA_URL+"/functions/v1/"+name,{method:"POST",headers:{"Content-Type":"application/json","apikey":ANON,"Authorization":"Bearer "+session.access_token},body:JSON.stringify(body||{})});
+    return await r.json();
+  }catch(e){return null;}
+}
+
+// ── 부트 ──
+async function boot(){
+  const {data}=await SUPA.auth.getSession();
+  USER=data.session&&data.session.user||null;
+  if(!USER){authView();return;}
+  $("hdrRight").innerHTML=`<button class="btn o sm" onclick="signOut()">로그아웃</button>`;
+  await loadMe();
+  route();
+}
+function loadSDK(cb){
+  const s=document.createElement("script");
+  s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+  s.onload=cb;
+  s.onerror=()=>{app().innerHTML=`<div class="empty"><div class="ic">📡</div>연결에 문제가 있어요. 새로고침해 주세요.</div>`;};
+  document.head.appendChild(s);
+}
+adultGate(()=>{
+  loadSDK(()=>{
+    SUPA=window.supabase.createClient(SUPA_URL,ANON);
+    SUPA.auth.onAuthStateChange((_e,ss)=>{USER=ss&&ss.user||null;});
+    boot();
+  });
+});
+// PWA: 서비스워커 등록 (실패해도 앱 정상)
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}
+// 홈 화면 추가 유도 (안드로이드/데스크톱 크롬, 1회·비강제)
+let _a2hs=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();_a2hs=e;
+  if(localStorage.getItem("ijjok_a2hs"))return;
+  setTimeout(()=>{
+    if(document.querySelector(".overlay"))return;
+    const el=document.createElement("div");el.className="overlay";el.onclick=()=>el.remove();
+    el.innerHTML=`<div class="sheet" onclick="event.stopPropagation()" style="text-align:center">
+      <div style="font-size:40px">📲</div><h3>홈 화면에 추가</h3>
+      <p style="color:var(--sub);font-size:13px;margin-bottom:14px">앱처럼 빠르게 열고, 아이콘만으로 조용히 접근해요.</p>
+      <button class="btn" id="a2hsY">추가하기</button><button class="btn o" onclick="this.closest('.overlay').remove()">나중에</button></div>`;
+    document.body.appendChild(el);
+    el.querySelector("#a2hsY").onclick=async()=>{el.remove();localStorage.setItem("ijjok_a2hs","1");if(_a2hs){_a2hs.prompt();try{await _a2hs.userChoice;}catch(e){}_a2hs=null;}};
+  },12000);
+});
+</script>
+</body>
+</html>
