@@ -407,6 +407,7 @@ function meView(){
       ${detailBlocks(p,true)}
     </div></div>
     <button class="btn" onclick="editProfile(false)">프로필 수정</button>
+    <button class="btn o" style="margin-top:8px" onclick="pwSheet()">비밀번호 변경</button>
     <button class="btn o" style="margin-top:8px" onclick="signOut()">로그아웃</button>
     <button class="btn o" style="margin-top:8px;color:var(--accent)" onclick="deleteSheet()">계정·데이터 삭제</button>
     <div class="foot">문의: 운영자 · 상대 동의 없는 캡처·유포는 처벌 대상입니다<br>모든 사진은 열람자 워터마크가 표시됩니다</div>`;
@@ -433,6 +434,22 @@ async function doReport(id){
   feedQueue=feedQueue.filter(x=>x.id!==id);
   closeM(); alert("신고가 접수됐어요. 운영자가 확인합니다.");
   if(tab==="feed")renderCard(); else if(tab==="matches")matchesView();
+}
+function pwSheet(){
+  $("modalRoot").innerHTML=`<div class="overlay" onclick="closeM()"><div class="sheet" onclick="event.stopPropagation()">
+    <h3>비밀번호 변경</h3>
+    <input id="npw" type="password" placeholder="새 비밀번호 (6자 이상)" autocomplete="new-password">
+    <div class="msg" id="pwm"></div>
+    <button class="btn" onclick="doPw()">변경하기</button>
+    <button class="btn o" onclick="closeM()">취소</button></div></div>`;
+}
+async function doPw(){
+  const v=$("npw").value, m=$("pwm"); m.style.color="var(--sub)";
+  if(v.length<6){m.style.color="var(--accent)";m.textContent="6자 이상이어야 해요.";return;}
+  m.textContent="변경 중…";
+  const {error}=await SUPA.auth.updateUser({password:v});
+  if(error){m.style.color="var(--accent)";m.textContent="변경 실패 — 다시 로그인 후 시도해 주세요.";return;}
+  m.style.color="var(--ok)";m.textContent="✓ 변경됐어요!"; setTimeout(closeM,900);
 }
 function deleteSheet(){
   $("modalRoot").innerHTML=`<div class="overlay" onclick="closeM()"><div class="sheet" onclick="event.stopPropagation()">
